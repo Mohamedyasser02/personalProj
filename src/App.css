@@ -1,0 +1,154 @@
+:root {
+  --ink: #1a0f15;
+  --rose: #d94a7a;
+  --rose-dark: #9f2e55;
+  --cream: #fff3ea;
+  --peach: #ffd2c2;
+  --shadow: 0 24px 60px rgba(26, 15, 21, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px 48px;
+  color: var(--ink);
+  position: relative;
+}
+
+.card {
+  width: min(900px, 94vw);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 20px;
+  text-align: center;
+  animation: floatIn 700ms ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.loveCard {
+  gap: 28px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.65rem;
+  margin: 0;
+  opacity: 0.7;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  margin: 0;
+  line-height: 1.05;
+}
+
+.buttons {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.heroImage {
+  width: min(320px, 70vw);
+  height: auto;
+  margin: 6px auto 4px;
+  filter: drop-shadow(0 12px 30px rgba(26, 15, 21, 0.18));
+}
+
+.loveImage {
+  width: min(360px, 75vw);
+  height: auto;
+  margin: 4px auto 0;
+  filter: drop-shadow(0 12px 30px rgba(26, 15, 21, 0.18));
+}
+
+.yesButton,
+.noButton,
+.softButton {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.yesButton {
+  background: radial-gradient(circle at top, #ffe3ee, #ff9dc2 60%, #d94a7a);
+  color: #2d0f1a;
+  font-weight: 700;
+  box-shadow: 0 20px 50px rgba(217, 74, 122, 0.35);
+  min-width: 160px;
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+
+.yesOverlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.yesButton:hover {
+  transform: scale(1.02);
+  box-shadow: 0 24px 60px rgba(217, 74, 122, 0.45);
+}
+
+.noButton {
+  background: #fff;
+  color: var(--rose-dark);
+  padding: 12px 32px;
+  font-size: 1rem;
+  border: 2px solid rgba(159, 46, 85, 0.3);
+}
+
+.noButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(26, 15, 21, 0.15);
+}
+
+.softButton {
+  background: #fff;
+  color: var(--rose-dark);
+  padding: 12px 28px;
+  font-size: 1rem;
+  border: 2px solid rgba(159, 46, 85, 0.25);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .yesButton {
+    min-width: 140px;
+    min-height: 140px;
+  }
+}
